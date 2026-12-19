@@ -1,17 +1,25 @@
 #ifndef H_STACK_H
 #define H_STACK_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct stacks
 {
     int Place;
     void * StackBase;
-}stack_t;
+}Stack;
 
-stack_t *stack_init(void);
-void stack_free(stack_t *s);
-inline int push(stack_t *s, const void *data, int size);
-inline int pop(stack_t *s, void *data, int size);
-int stack_flip(stack_t *s, int elem_size)
+Stack *stack_init(void);
+void stack_free(Stack *s);
+int push(Stack *s, const void *data, int size);
+int pop(Stack *s, void *data, int size);
+int stack_flip(Stack *s, int elem_size);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
 

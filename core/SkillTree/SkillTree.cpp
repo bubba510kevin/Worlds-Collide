@@ -1,51 +1,61 @@
 #include "SkillTree.hpp"
 #include "Node.hpp"
 #include "stack/stack.h"
-#include <exception>
 #include <stdlib.h>
 #include <stdio.h>
+#include <unordered_set>
 
 namespace SkillTree
 {
     Tree::~Tree()
     {
-        stack_t *s = stack_init();
-        
+        if(this->FN == nullptr) return;
 
-        for(int i = 0; i <= MAX_CONECTING_NODES_FIRST_NODE; i++){
-            Node *Curr = this->FN->Child[i];
+        // A node with 2 parents is reachable by two paths, so a plain walk
+        // would visit (and delete) it twice. Track what we've already seen
+        // and delete every node exactly once, after the walk is finished.
+        std::unordered_set<Node *> seen;
+        Stack *todo = stack_init();   // nodes still to be walked
+        Stack *all  = stack_init();   // every unique node found
+        if(todo == nullptr || all == nullptr){
+            printf("error allocating stacks\n");
+            if(todo) stack_free(todo);
+            if(all)  stack_free(all);
+            return;
+        }
 
-            while(true){
-                push(s, &Curr, sizeof(Node));
-                
+        // the stack stores the pointer values (sizeof(Node *)), not Node contents
+        auto enqueue = [&](Node *c){
+            if(c == nullptr || !seen.insert(c).second) return;
+            if(push(todo, &c, sizeof(Node *)) != 0){
+                printf("error in the stack\n");
+                exit(1);
+            }
+        };
 
-                int temp = 0;
-                for (int n = 0; n <= MAX_CONECTING_NODES; n++)
-                {
-                    if(Curr->Child[n] != nullptr){
+        for(int i = 0; i < MAX_CONECTING_NODES_FIRST_NODE; i++){
+            enqueue(this->FN->Child[i]);
+        }
 
-                        if(push(s, &Curr->Child[n], sizeof(Node)) != 0){
-                            printf("error in the stack \n");
-                            exit(1);
-                        }
-                        Curr->Child[n] = nullptr;
-                        temp++;
-                    }
-                }
-
-                
-
-                if(temp == 0 && Curr->refcount == 0){
-                    if(pop(s, Curr, sizeof(Node)) == -1){
-                        break;
-                    }
-                    delete Curr;
-                }
-
-                
-
-                pop(s, Curr, sizeof(Node));
+        Node *curr = nullptr;
+        while(pop(todo, &curr, sizeof(Node *)) == 0){
+            if(push(all, &curr, sizeof(Node *)) != 0){
+                printf("error in the stack\n");
+                exit(1);
+            }
+            for(int n = 0; n < MAX_CONECTING_NODES; n++){
+                enqueue(curr->Child[n]);
             }
         }
+
+        while(pop(all, &curr, sizeof(Node *)) == 0){
+            delete curr;
+        }
+
+        stack_free(todo);
+        stack_free(all);
+
+        delete this->FN;
+        this->FN = nullptr;
     }
 } // namespace SkillTree

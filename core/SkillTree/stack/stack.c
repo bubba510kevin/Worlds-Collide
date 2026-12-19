@@ -5,35 +5,35 @@
 
 #define STACK_SIZE 0xff00
 
-stack_t *stack_init(void){
+Stack *stack_init(void){
 
-    stack_t *Stack = malloc(sizeof(stack_t));
-    if(Stack == NULL){
+    Stack *st = malloc(sizeof(Stack));
+    if(st == NULL){
         printf("error in malloc\n");
         return NULL;
     }
 
     char *mem = calloc(1, STACK_SIZE);
     if(mem == NULL){
-        free(Stack);
+        free(st);
         printf("error in malloc stack mem\n");
         return NULL;
     }
 
-    Stack->StackBase = mem + STACK_SIZE;   // points at the top; the stack grows downward
-    Stack->Place = 0;
+    st->StackBase = mem + STACK_SIZE;   // points at the top; the stack grows downward
+    st->Place = 0;
 
-    return Stack;
+    return st;
 }
 
-void stack_free(stack_t *s){
+void stack_free(Stack *s){
     if(!s) return;
     free((char *)s->StackBase - STACK_SIZE);   // back to the pointer malloc returned
     free(s);
 }
 
 
-inline int push(stack_t *s, const void *data, int size){
+int push(Stack *s, const void *data, int size){
     if(size < 0 || size > STACK_SIZE - s->Place) return -1;   
 
     s->Place += size;                       
@@ -42,7 +42,7 @@ inline int push(stack_t *s, const void *data, int size){
     return 0;
 }
 
-inline int pop(stack_t *s, void *data, int size){
+int pop(Stack *s, void *data, int size){
     if(size < 0 || size > s->Place) return -1;                
 
     char *pos = (char *)s->StackBase - s->Place;
@@ -51,7 +51,7 @@ inline int pop(stack_t *s, void *data, int size){
     return 0;
 }
 
-int stack_flip(stack_t *s, int elem_size){
+int stack_flip(Stack *s, int elem_size){
     if(!s || elem_size <= 0 || s->Place % elem_size != 0) return -1;
 
     int n = s->Place / elem_size;            // number of elements
