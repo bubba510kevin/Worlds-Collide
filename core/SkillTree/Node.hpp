@@ -22,13 +22,31 @@ namespace SkillTree
     };
 
 
+    enum class NodeKind { Regular, Special };
+
+    constexpr int REGULAR_NODE_POINTS = 1;
+    constexpr int SPECIAL_NODE_POINTS = 5;
+
     class NodeType
     {
     private:
-        /* data */
+        bool PlayerHasF;
+        NodeKind Kind;
+        Stat_e BonusStat;    // only meaningful for Regular nodes
+        float BonusValue;
+        ability *Ability;    // only meaningful for Special nodes; NOT owned by the node
     public:
-        NodeType(/* args */);
+        explicit NodeType(NodeKind k = NodeKind::Regular, Stat_e stat = Strength,
+                          float value = 0.0f, ability *abl = nullptr);
         virtual ~NodeType() = default;
+        ability *GetAbility() const noexcept;
+        bool IsSpecial() const noexcept;
+        Stat_e GetBonusStat() const noexcept;
+        float GetBonusValue() const noexcept;
+        int RefundPoints() const noexcept; // 5 for special, 1 for regular
+        bool PlayerHas() const noexcept;
+        void PlayerGain() noexcept;
+        void RefundNode() noexcept;
     };
     
     class SpecialNode : public NodeType
