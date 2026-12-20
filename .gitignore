@@ -1,0 +1,24 @@
+# Build output
+*.obj
+*.o
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+bin/
+.sconsign.dblite
+.sconsign*.dblite
+
+# Godot
+.godot/
+*.tmp
+
+# Editors / local
+.vs/
+.vscode/
+.claude/settings.local.json
+
+# Build dirs
+build/
+target/
