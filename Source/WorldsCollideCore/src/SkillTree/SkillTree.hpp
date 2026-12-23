@@ -1,16 +1,13 @@
-#ifndef H_SKILLTREE_H
-#define H_SKILLTREE_H
-/*
-* file created at 12/18/2026 by Kevin H
-*
-*/
+#pragma once
 #include<string>
 #include<unordered_map>
 #include<vector>
 #include "Node.hpp"
 namespace SkillTree
 {
-    
+    /*
+        the SkillTree is done Except for the UI
+    */
     /*
     *   the class that holds all skill trees
     *       master 
@@ -48,7 +45,3 @@ namespace SkillTree
     };
 
 } // namespace SkillTree
-
-
-
-#endif

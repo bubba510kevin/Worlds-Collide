@@ -1,5 +1,4 @@
-#ifndef H_STACK_H
-#define H_STACK_H
+#pragma once
 
 #ifdef __cplusplus
 extern "C" {
@@ -20,6 +19,3 @@ int stack_flip(Stack *s, int elem_size);
 #ifdef __cplusplus
 }
 #endif
-
-#endif
-

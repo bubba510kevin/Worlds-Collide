@@ -1,5 +1,4 @@
-#ifndef H_NODE_H
-#define H_NODE_H
+#pragma once
 
 
 #include <string>
@@ -104,6 +103,3 @@ namespace SkillTree
 
 
 } // namespace SkillTree
-
-
-#endif

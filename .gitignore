@@ -1,0 +1,26 @@
+# Unreal build output and caches
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# Generated project files
+*.sln
+*.code-workspace
+Makefile
+.ignore
+
+# Editors / local
+.vs/
+.vscode/
+.claude/settings.local.json
+
+*.env
+devlog.md
+
+# Signing keys
+signing/
+*.pem
+*.pfx
+*.p12
+__pycache__/
