@@ -1,24 +1,26 @@
-# Build output
-*.obj
-*.o
-*.dll
-*.lib
-*.exp
-*.pdb
-*.ilk
-bin/
-.sconsign.dblite
-.sconsign*.dblite
+# Unreal build output and caches
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
 
-# Godot
-.godot/
-*.tmp
+# Generated project files
+*.sln
+*.code-workspace
+Makefile
+.ignore
 
 # Editors / local
 .vs/
 .vscode/
 .claude/settings.local.json
 
-# Build dirs
-build/
-target/
+*.env
+devlog.md
+
+# Signing keys
+signing/
+*.pem
+*.pfx
+*.p12
+__pycache__/

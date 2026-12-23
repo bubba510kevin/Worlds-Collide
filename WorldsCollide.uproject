@@ -1,0 +1,9 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{ "Name": "WorldsCollide", "Type": "Runtime", "LoadingPhase": "Default" }
+	]
+}

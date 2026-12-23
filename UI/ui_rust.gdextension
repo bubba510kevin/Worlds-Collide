@@ -1,8 +1,0 @@
-[configuration]
-entry_symbol = "gdext_rust_init"
-compatibility_minimum = 4.6
-reloadable = true
-
-[libraries]
-windows.debug.x86_64 = "res://UI/src/rust/target/debug/ui_rust.dll"
-windows.release.x86_64 = "res://UI/src/rust/target/release/ui_rust.dll"
