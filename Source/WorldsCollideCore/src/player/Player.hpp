@@ -2,6 +2,7 @@
 
 #include<string>
 #include "../SkillTree/SkillTree.hpp"
+#include "../inventory/inventory.hpp"
 
 namespace PlayerNS
 {
@@ -43,11 +44,13 @@ namespace PlayerNS
         SkillTree::Tree *LineageTree;
         Player_stats max;
         Var_Player_Stats current;
+        inventory Inventory;
         float CalculateEHP();
     public:
         Player(/* args */);
         ~Player();
         void SubtractHealth(float damage);
+        inventory &GetInventory() noexcept { return Inventory; }
         
     };
     

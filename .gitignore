@@ -13,7 +13,7 @@ Makefile
 # Editors / local
 .vs/
 .vscode/
-.claude/settings.local.json
+.claude/
 
 *.env
 devlog.md

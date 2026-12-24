@@ -47,6 +47,15 @@ namespace
 		WC_LOAD(GainSkill, wc_tree_gain_skill)
 		WC_LOAD(RefundSkill, wc_tree_refund_skill)
 		WC_LOAD(GetBonuses, wc_tree_get_bonuses)
+		WC_LOAD(ItemRegister, wc_item_register)
+		WC_LOAD(PlayerCreate, wc_player_create)
+		WC_LOAD(PlayerDestroy, wc_player_destroy)
+		WC_LOAD(InventoryAdd, wc_inventory_add)
+		WC_LOAD(InventoryGet, wc_inventory_get)
+		WC_LOAD(InventoryMove, wc_inventory_move)
+		WC_LOAD(InventorySplit, wc_inventory_split)
+		WC_LOAD(InventoryConsume, wc_inventory_consume)
+		WC_LOAD(InventoryRemove, wc_inventory_remove)
 #undef WC_LOAD
 
 		if (Library.ApiVersion() != WC_CORE_API_VERSION)

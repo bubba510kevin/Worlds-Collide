@@ -12,6 +12,13 @@
 
 namespace Abilites
 {
+
+
+    /**
+     * put all abilites in the base game in this namespace
+     * you might need to put the logic in the unreal section and just inhrite the ability
+     */
+
     /**
      * this is unsafe code because it is executing arb code,
      * but the worlds component of this is build around modular worlds 
